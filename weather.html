@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"><title>WEATHER DASHBOARD</title>
+<style>
+body{margin:0;background:linear-gradient(140deg,#10263d,#07111e);color:white;font-family:Arial;min-height:100vh;display:grid;place-items:center}
+.card{width:320px;padding:30px;background:#ffffff12;border:1px solid #ffffff33;border-radius:20px;text-align:center}
+h1{color:#4edaff}
+.temp{font-size:65px;font-weight:bold;margin:25px}
+input{padding:12px;background:#142b40;color:white;border:1px solid #567;width:90%}
+button{padding:12px;margin-top:12px;background:#36c7e8;border:0;width:100%;font-weight:bold}
+</style></head>
+<body>
+<div class="card">
+<h1>WEATHER PANEL</h1>
+<div style="font-size:50px">🌤️</div>
+<div class="temp" id="temp">--°</div>
+<p id="city">Shaharni kiriting</p>
+<input id="place" placeholder="Masalan: Tashkent">
+<button onclick="weather()">SHOW WEATHER</button>
+<p id="desc">Internet orqali ob-havoni tekshirish</p>
+</div>
+<script>
+async function weather(){
+let city=document.getElementById("place").value.trim();
+if(!city)return;
+document.getElementById("desc").textContent="Yuklanmoqda...";
+try{
+let r=await fetch("https://wttr.in/"+encodeURIComponent(city)+"?format=j1");
+if(!r.ok)throw Error();
+let d=await r.json(),now=d.current_condition[0];
+document.getElementById("temp").textContent=now.temp_C+"°C";
+document.getElementById("city").textContent=city;
+document.getElementById("desc").textContent="His qilinishi: "+now.FeelsLikeC+"°C | Namlik: "+now.humidity+"%";
+}catch(e){document.getElementById("desc").textContent="Ob-havo ma’lumotini olish imkoni bo‘lmadi. Internetni tekshiring."}
+}
+</script></body></html>
